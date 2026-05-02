@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Best Practices - AccessHub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header>
+    <div class="header-container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">♿</div>
+        <span>AccessHub</span>
+      </a>
+
+      <nav role="navigation" aria-label="Main Navigation">
+        <button class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li>
+            <a href="forms.html">Forms</a>
+            <ul class="submenu">
+              <li><a href="forms.html#bad-forms">Inaccessible Forms</a></li>
+              <li><a href="forms.html#good-forms">Accessible Forms</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="components.html">Components</a>
+            <ul class="submenu">
+              <li><a href="components.html#modals">Modals</a></li>
+              <li><a href="components.html#carousels">Carousels</a></li>
+              <li><a href="components.html#tabs">Tabs</a></li>
+              <li><a href="components.html#images">Images</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="wcag.html">WCAG Guidelines</a>
+            <ul class="submenu">
+              <li><a href="wcag.html#principles">Principles</a></li>
+              <li><a href="wcag.html#guidelines">Guidelines</a></li>
+            </ul>
+          </li>
+          <li><a href="best-practices.html">Best Practices</a></li>
+          <li><a href="resources.html">Resources</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="breadcrumbs">
+      <nav aria-label="Breadcrumb">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><span>Best Practices</span></li>
+        </ul>
+      </nav>
+    </div>
+
+    <section>
+      <h1>Accessibility Best Practices</h1>
+      <p>This page covers practical best practices for implementing accessibility throughout your projects. These aren't just WCAG requirements - they're strategies that make your content better for everyone.</p>
+    </section>
+
+    <section>
+      <h2>1. Use Semantic HTML</h2>
+      <p>Semantic HTML elements have meaning - they tell both the browser and assistive technologies what the content represents. Always use the correct element for the job.</p>
+
+      <div class="example-card good">
+        <h3>✓ Good: Using Semantic HTML</h3>
+        <pre><code>&lt;header&gt;
+  &lt;nav&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="/home"&gt;Home&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="/about"&gt;About&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+  &lt;article&gt;
+    &lt;h1&gt;Article Title&lt;/h1&gt;
+    &lt;p&gt;Article content...&lt;/p&gt;
+  &lt;/article&gt;
+
+  &lt;aside&gt;
+    &lt;h2&gt;Related Articles&lt;/h2&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Link 1&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/aside&gt;
+&lt;/main&gt;
+
+&lt;footer&gt;
+  &lt;p&gt;&copy; 2024 Example Site&lt;/p&gt;
+&lt;/footer&gt;</code></pre>
+
+        <p><strong>Benefits:</strong></p>
+        <ul>
+          <li>Screen readers understand page structure</li>
+          <li>Search engines better understand content</li>
+          <li>Devices can optimize based on content type</li>
+          <li>Less CSS and JavaScript needed</li>
+          <li>Better for SEO</li>
+        </ul>
+      </div>
+
+      <div class="example-card bad">
+        <h3>✗ Bad: Using DIVs for Everything</h3>
+        <pre><code>&lt;div class="header"&gt;
+  &lt;div class="nav"&gt;
+    &lt;div&gt;
+      &lt;div class="nav-item"&gt;&lt;a href="/home"&gt;Home&lt;/a&gt;&lt;/div&gt;
+      &lt;div class="nav-item"&gt;&lt;a href="/about"&gt;About&lt;/a&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="main"&gt;
+  &lt;div class="article"&gt;
+    &lt;div class="title"&gt;Article Title&lt;/div&gt;
+    &lt;div&gt;Article content...&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="footer"&gt;
+  &lt;div&gt;&copy; 2024 Example Site&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+        <p><strong>Problems:</strong></p>
+        <ul>
+          <li>Screen readers can't determine page structure</li>
+          <li>Search engines treat all content equally</li>
+          <li>Requires more CSS to make elements behave semantically</li>
+          <li>Harder to maintain</li>
+          <li>Less accessible to both people and machines</li>
+        </ul>
+      </div>
+
+      <h3>Common Semantic HTML Elements</h3>
+      <table style="width: 100%; border-collapse: collapse; margin-top: 1rem;">
+        <thead>
+          <tr style="background-color: #f0f0f0;">
+            <th style="border: 1px solid #ddd; padding: 0.75rem; text-align: left;">Element</th>
+            <th style="border: 1px solid #ddd; padding: 0.75rem; text-align: left;">Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="border: 1px solid #ddd; padding: 0.75rem;"><code>&lt;header&gt;</code></td>
+            <td style="border: 1px solid #ddd; padding: 0.75rem;">Site header, typically contains logo and navigation</td>
+          </tr>
+          <tr style="background-color: #f9f9f9;">
+            <td style="border: 1px solid #ddd; padding: 0.75rem;"><code>&lt;nav&gt;</code></td>
+            <td style="border: 1px solid #ddd; padding: 0.75rem;">Navigation links</td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid #ddd; padding: 0.75rem;"><code>&lt;main&gt;</code></td>
+            <td style="border: 1px solid #ddd; padding: 0.75rem;">Main content of the page (one per page)</td>
+          </tr>
+          <tr style="background-color: #f9f9f9;">
+            <td style="border: 1px solid #ddd; padding: 0.75rem;"><code>&lt;article&gt;</code></td>
+            <td style="border: 1px solid #ddd; padding: 0.75rem;">Self-contained content (blog post, news article)</td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid #ddd; padding: 0.75rem;"><code>&lt;section&gt;</code></td>
+            <td style="border: 1px solid #ddd; padding: 0.75rem;">Thematic grouping of content</td>
+          </tr>
+          <tr style="background-color: #f9f9f9;">
+            <td style="border: 1px solid #ddd; padding: 0.75rem;"><code>&lt;aside&gt;</code></td>
+            <td style="border: 1px solid #ddd; padding: 0.75rem;">Sidebar, related content</td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid #ddd; padding: 0.75rem;"><code>&lt;footer&gt;</code></td>
+            <td style="border: 1px solid #ddd; padding: 0.75rem;">Site footer with copyright, links</td>
+          </tr>
+          <tr style="background-color: #f9f9f9;">
+            <td style="border: 1px solid #ddd; padding: 0.75rem;"><code>&lt;figure&gt; &lt;figcaption&gt;</code></td>
+            <td style="border: 1px solid #ddd; padding: 0.75rem;">Images/diagrams with captions</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>2. Proper Heading Hierarchy</h2>
+      <p>Use heading elements (H1-H6) to create a logical outline of your page. Screen reader users often navigate by headings.</p>
+
+      <div class="example-card good">
+        <h3>✓ Good: Proper Heading Hierarchy</h3>
+        <pre><code>&lt;h1&gt;Page Title&lt;/h1&gt;           &lt;!-- Only one per page --&gt;
+
+&lt;h2&gt;Section 1&lt;/h2&gt;
+&lt;p&gt;Content...&lt;/p&gt;
+
+&lt;h2&gt;Section 2&lt;/h2&gt;
+&lt;h3&gt;Subsection 2.1&lt;/h3&gt;
+&lt;p&gt;Content...&lt;/p&gt;
+
+&lt;h3&gt;Subsection 2.2&lt;/h3&gt;
+&lt;p&gt;Content...&lt;/p&gt;
+
+&lt;h2&gt;Section 3&lt;/h2&gt;
+&lt;p&gt;Content...&lt;/p&gt;</code></pre>
+        <p>This creates a clear outline for screen reader users to understand page structure.</p>
+      </div>
+
+      <div class="example-card bad">
+        <h3>✗ Bad: Skipping Heading Levels</h3>
+        <pre><code>&lt;h1&gt;Page Title&lt;/h1&gt;
+
+&lt;h3&gt;Section 1&lt;/h3&gt;          &lt;!-- Jumped from H1 to H3! --&gt;
+&lt;p&gt;Content...&lt;/p&gt;
+
+&lt;h2&gt;Section 2&lt;/h2&gt;
+&lt;h4&gt;Subsection 2.1&lt;/h4&gt;      &lt;!-- Jumped from H2 to H4! --&gt;
+&lt;p&gt;Content...&lt;/p&gt;
+
+&lt;h5&gt;Random heading&lt;/h5&gt;      &lt;!-- No clear relationship --&gt;
+&lt;p&gt;Content...&lt;/p&gt;</code></pre>
+        <p>Skipping levels confuses screen reader users about the page structure.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Focus Management and Indicators</h2>
+      <p>Keyboard users need to see which element has focus. Never remove focus indicators without replacing them.</p>
+
+      <div class="example-card good">
+        <h3>✓ Good: Clear Focus Indicators</h3>
+        <pre><code>/* Visible, high-contrast focus indicator */
+:focus {
+  outline: 3px solid #ffc65d;
+  outline-offset: 2px;
+}
+
+/* For links and buttons */
+a:focus,
+button:focus {
+  outline: 3px solid #ffc65d;
+  outline-offset: 2px;
+}</code></pre>
+        <p>This site uses golden focus outlines that:</p>
+        <ul>
+          <li>Are highly visible</li>
+          <li>Have sufficient contrast (4.5:1 minimum)</li>
+          <li>Don't disappear on any browser</li>
+          <li>Work with Windows High Contrast mode</li>
+        </ul>
+      </div>
+
+      <div class="example-card bad">
+        <h3>✗ Bad: Hidden Focus Indicators</h3>
+        <pre><code>/* NEVER do this! */
+:focus {
+  outline: none;
+  border: none;
+}
+
+a {
+  outline: none;  /* Don't remove focus! */
+}</code></pre>
+        <p>This makes keyboard navigation impossible for users who can't use a mouse.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>4. Color Contrast</h2>
+      <p>Ensure all text and interactive elements have sufficient color contrast. This helps users with low vision and works better in sunlight.</p>
+
+      <h3>Testing Color Contrast</h3>
+      <p>Use the Web Content Accessibility Guidelines (WCAG) contrast ratios:</p>
+      <ul>
+        <li><strong>Normal text (14px or smaller):</strong> 4.5:1 ratio (AA), 7:1 (AAA)</li>
+        <li><strong>Large text (18px+ or 14px+ bold):</strong> 3:1 ratio (AA), 4.5:1 (AAA)</li>
+        <li><strong>UI components and borders:</strong> 3:1 ratio minimum</li>
+      </ul>
+
+      <h3>Tools for Testing Contrast</h3>
+      <ul>
+        <li><a href="https://webaim.org/resources/contrastchecker/">WebAIM Contrast Checker</a> - Check two colors</li>
+        <li><a href="https://www.tpgi.com/color-contrast-checker/">TPGi Colour Contrast Analyzer</a> - Detailed analysis</li>
+        <li><a href="https://colourcontrast.cc/">Colour Contrast Checker</a> - Free online tool</li>
+        <li><a href="https://chrome.google.com/webstore">Chrome DevTools</a> - Built-in contrast checking</li>
+      </ul>
+
+      <div style="margin: 1.5rem 0;">
+        <p><strong>Example:</strong></p>
+        <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+          <div style="background-color: #333; color: #fff; padding: 1rem; flex: 1; text-align: center;">
+            <strong>Good: 12:1 ratio</strong><br>
+            Dark text on light<br>
+            <small>Very readable</small>
+          </div>
+          <div style="background-color: #999; color: #ccc; padding: 1rem; flex: 1; text-align: center;">
+            <strong>Bad: 2:1 ratio</strong><br>
+            Gray text on gray<br>
+            <small>Hard to read</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>5. Accessible Navigation Patterns</h2>
+      <p>Good navigation helps all users find content quickly. Screen reader users especially depend on clear navigation.</p>
+
+      <h3>Navigation Best Practices</h3>
+      <ul>
+        <li><strong>Skip Links:</strong> Always include a skip-to-main-content link at the top of the page</li>
+        <li><strong>Landmarks:</strong> Use <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code></li>
+        <li><strong>Navigation Lists:</strong> Use <code>&lt;nav&gt;&lt;ul&gt;</code> for navigation menus</li>
+        <li><strong>Breadcrumbs:</strong> Help users understand their location in site hierarchy</li>
+        <li><strong>Current Page:</strong> Mark current page with <code>aria-current="page"</code></li>
+        <li><strong>Sitemap:</strong> Provide a sitemap page for navigation overview</li>
+        <li><strong>Search:</strong> Include a search feature for finding content</li>
+      </ul>
+
+      <div class="example-card good">
+        <h3>✓ Good: Semantic Navigation</h3>
+        <pre><code>&lt;!-- Skip link --&gt;
+&lt;a href="#main" class="skip-link"&gt;Skip to main content&lt;/a&gt;
+
+&lt;!-- Header with navigation --&gt;
+&lt;header&gt;
+  &lt;h1&gt;Site Logo&lt;/h1&gt;
+  &lt;nav aria-label="Main Navigation"&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="/home" aria-current="page"&gt;Home&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="/about"&gt;About&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="/contact"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;!-- Breadcrumbs --&gt;
+&lt;nav aria-label="Breadcrumb"&gt;
+  &lt;ol&gt;
+    &lt;li&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="/products"&gt;Products&lt;/a&gt;&lt;/li&gt;
+    &lt;li aria-current="page"&gt;Product Name&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/nav&gt;
+
+&lt;!-- Main content --&gt;
+&lt;main id="main"&gt;
+  ...
+&lt;/main&gt;
+
+&lt;!-- Footer with links --&gt;
+&lt;footer&gt;
+  &lt;nav aria-label="Footer"&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="/privacy"&gt;Privacy Policy&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="/terms"&gt;Terms of Service&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+&lt;/footer&gt;</code></pre>
+      </div>
+    </section>
+
+    <section>
+      <h2>6. ARIA (Accessible Rich Internet Applications)</h2>
+      <p>ARIA helps bridge the gap when semantic HTML isn't sufficient. However, the first rule of ARIA is: don't use ARIA if HTML can do it.</p>
+
+      <h3>When to Use ARIA</h3>
+      <ul>
+        <li><strong>Complex components:</strong> Custom widgets that need roles and states</li>
+        <li><strong>Live regions:</strong> Content that updates dynamically</li>
+        <li><strong>Descriptions:</strong> Additional context about elements</li>
+        <li><strong>Labels:</strong> When HTML labels aren't sufficient</li>
+      </ul>
+
+      <h3>When NOT to Use ARIA</h3>
+      <ul>
+        <li><strong>Semantic HTML exists:</strong> Use <code>&lt;button&gt;</code> instead of <code>&lt;div role="button"&gt;</code></li>
+        <li><strong>For styling:</strong> ARIA doesn't style elements, CSS does</li>
+        <li><strong>To hide content:</strong> Use CSS or HTML semantics instead</li>
+      </ul>
+
+      <div class="example-card good">
+        <h3>✓ Good: Using HTML Instead of ARIA</h3>
+        <pre><code>&lt;!-- Use semantic HTML first --&gt;
+&lt;button&gt;Click me&lt;/button&gt;
+&lt;label for="email"&gt;Email&lt;/label&gt;
+&lt;input id="email" type="email"&gt;
+
+&lt;!-- Then ARIA if needed --&gt;
+&lt;div role="alert" aria-live="polite"&gt;
+  Form saved successfully!
+&lt;/div&gt;</code></pre>
+      </div>
+
+      <h3>Common ARIA Attributes</h3>
+      <table style="width: 100%; border-collapse: collapse; margin-top: 1rem;">
+        <thead>
+          <tr style="background-color: #f0f0f0;">
+            <th style="border: 1px solid #ddd; padding: 0.75rem; text-align: left;">Attribute</th>
+            <th style="border: 1px solid #ddd; padding: 0.75rem; text-align: left;">Purpose</th>
+            <th style="border: 1px solid #ddd; padding: 0.75rem; text-align: left;">Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="border: 1px solid #ddd; padding: 0.75rem;"><code>aria-label</code></td>
+            <td style="border: 1px solid #ddd; padding: 0.75rem;">Provides an accessible name</td>
+            <td style="border: 1px solid #ddd; padding: 0.75rem;"><code>&lt;button aria-label="Close"&gt;✕&lt;/button&gt;</code></td>
+          </tr>
+          <tr style="background-color: #f9f9f9;">
+            <td style="border: 1px solid #ddd; padding: 0.75rem;"><code>aria-labelledby</code></td>
+            <td style="border: 1px solid #ddd; padding: 0.75rem;">Links element to label</td>
+            <td style="border: 1px solid #ddd; padding: 0.75rem;"><code>&lt;h2 id="title"&gt;Form&lt;/h2&gt;&lt;form aria-labelledby="title"&gt;</code></td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid #ddd; padding: 0.75rem;"><code>aria-describedby</code></td>
+            <td style="border: 1px solid #ddd; padding: 0.75rem;">Provides description/help</td>
+            <td style="border: 1px solid #ddd; padding: 0.75rem;"><code>&lt;input aria-describedby="pwd-help"&gt;&lt;small id="pwd-help"&gt;Min 8 chars&lt;/small&gt;</code></td>
+          </tr>
+          <tr style="background-color: #f9f9f9;">
+            <td style="border: 1px solid #ddd; padding: 0.75rem;"><code>aria-live</code></td>
+            <td style="border: 1px solid #ddd; padding: 0.75rem;">Announces dynamic updates</td>
+            <td style="border: 1px solid #ddd; padding: 0.75rem;"><code>&lt;div aria-live="polite"&gt;Loading...&lt;/div&gt;</code></td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid #ddd; padding: 0.75rem;"><code>aria-hidden</code></td>
+            <td style="border: 1px solid #ddd; padding: 0.75rem;">Hides from screen readers</td>
+            <td style="border: 1px solid #ddd; padding: 0.75rem;"><code>&lt;span aria-hidden="true"&gt;→&lt;/span&gt;</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>7. Testing for Accessibility</h2>
+      <p>Always test with multiple methods to catch different types of accessibility issues.</p>
+
+      <h3>Automated Testing</h3>
+      <p><strong>Fast but catches only 30-40% of issues</strong></p>
+      <ul>
+        <li><a href="https://www.deque.com/axe/devtools/">Axe DevTools</a> - Browser extension (Chrome, Firefox, Edge)</li>
+        <li><a href="https://wave.webaim.org/">WAVE</a> - Web Accessibility Evaluation Tool</li>
+        <li><a href="https://developers.google.com/web/tools/lighthouse">Lighthouse</a> - Built into Chrome DevTools</li>
+        <li><a href="https://www.tpgi.com/accessibility-insights/">Accessibility Insights</a> - Microsoft's tool</li>
+      </ul>
+
+      <h3>Manual Testing</h3>
+      <p><strong>More thorough but requires skills and time</strong></p>
+      <ul>
+        <li><strong>Keyboard testing:</strong> Try to use the site with Tab key only</li>
+        <li><strong>Screen reader testing:</strong> Test with VoiceOver (Mac), NVDA (Windows), or JAWS</li>
+        <li><strong>Zoom testing:</strong> Test at 200% zoom level</li>
+        <li><strong>Mobile testing:</strong> Test on actual mobile devices</li>
+        <li><strong>Contrast testing:</strong> Use WebAIM Contrast Checker tool</li>
+      </ul>
+
+      <h3>Testing Checklist</h3>
+      <ul>
+        <li>☐ Run Axe DevTools - fix all critical and serious issues</li>
+        <li>☐ Test with keyboard only (Tab, Enter, Arrow keys)</li>
+        <li>☐ Focus indicators visible and logical</li>
+        <li>☐ Page resizable to 200% without content loss</li>
+        <li>☐ Color contrast at least 4.5:1 for text</li>
+        <li>☐ All images have alt text</li>
+        <li>☐ All form inputs have labels</li>
+        <li>☐ All links have clear purpose</li>
+        <li>☐ No keyboard traps</li>
+        <li>☐ Test with screen reader (VoiceOver, NVDA, or JAWS)</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>8. Mobile Accessibility</h2>
+      <p>Mobile devices have different accessibility requirements. Focus on touch targets, font sizes, and zoom.</p>
+
+      <h3>Mobile Best Practices</h3>
+      <ul>
+        <li><strong>Touch targets:</strong> At least 44x44 CSS pixels</li>
+        <li><strong>Font size:</strong> At least 16px for legibility</li>
+        <li><strong>Zoom:</strong> Allow users to zoom (don't disable zoom with viewport)</li>
+        <li><strong>Orientation:</strong> Support both portrait and landscape</li>
+        <li><strong>Scrolling:</strong> Don't lock scrolling or require unusual gestures</li>
+        <li><strong>Spacing:</strong> Adequate spacing between interactive elements</li>
+        <li><strong>Motion:</strong> Respect prefers-reduced-motion preference</li>
+      </ul>
+
+      <div class="example-card bad">
+        <h3>✗ Bad: Disabling Zoom</h3>
+        <pre><code>&lt;meta name="viewport" 
+  content="width=device-width, 
+           initial-scale=1, 
+           user-scalable=no"&gt;
+           &lt;!-- NEVER use user-scalable=no! --&gt;</code></pre>
+        <p>This prevents users from zooming in to read content.</p>
+      </div>
+
+      <div class="example-card good">
+        <h3>✓ Good: Allow Zoom</h3>
+        <pre><code>&lt;meta name="viewport" 
+  content="width=device-width, 
+           initial-scale=1, 
+           maximum-scale=5"&gt;
+           &lt;!-- Allow zooming up to 500% --&gt;</code></pre>
+        <p>This allows users to zoom if needed but provides sensible defaults.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Quick Reference Checklists</h2>
+
+      <div style="display: grid; gap: 1.5rem;">
+        <div class="example-card">
+          <h3>Pre-Launch Accessibility Checklist</h3>
+          <ul>
+            <li>☐ HTML is valid and semantic</li>
+            <li>☐ One H1 per page, proper hierarchy</li>
+            <li>☐ Skip link to main content</li>
+            <li>☐ All images have alt text</li>
+            <li>☐ Color contrast 4.5:1 (AA) or 7:1 (AAA)</li>
+            <li>☐ All form inputs have labels</li>
+            <li>☐ Form errors clearly described</li>
+            <li>☐ All functionality keyboard accessible</li>
+            <li>☐ No keyboard traps</li>
+            <li>☐ Focus indicators visible and 3px minimum</li>
+            <li>☐ Works at 200% zoom</li>
+            <li>☐ Works on mobile without hover</li>
+            <li>☐ Passed Axe DevTools check</li>
+            <li>☐ Tested with screen reader</li>
+          </ul>
+        </div>
+
+        <div class="example-card">
+          <h3>Regular Maintenance</h3>
+          <ul>
+            <li>☐ Include accessibility in code review</li>
+            <li>☐ Test new components before launch</li>
+            <li>☐ Run automated tests regularly</li>
+            <li>☐ Update alt text when images change</li>
+            <li>☐ Keep ARIA attributes current</li>
+            <li>☐ Monitor for new accessibility issues</li>
+            <li>☐ Update dependencies regularly</li>
+            <li>☐ Train team on accessibility</li>
+            <li>☐ Document accessibility decisions</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Learn More</h2>
+      <ul>
+        <li><a href="https://www.w3.org/WAI/test-evaluate/easy-checks/">Easy Checks - A First Review of Web Accessibility</a></li>
+        <li><a href="https://a11ycasts.com/">A11ycasts - Google Chrome Series</a> - Video tutorials</li>
+        <li><a href="https://www.smashingmagazine.com/">Smashing Magazine - Accessibility Articles</a></li>
+        <li><a href="https://www.deque.com/blog/">Deque Blog - Accessibility News</a></li>
+        <li><a href="https://webaim.org/">WebAIM - Web Accessibility In Mind</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2024 AccessHub - Web Accessibility Education. This site demonstrates accessibility concepts and WCAG 2.1 Level AA compliance.</p>
+      <p>
+        <a href="#">Privacy Policy</a> | 
+        <a href="#">Contact Us</a> | 
+        <a href="https://www.w3.org/WAI/">W3C WAI</a> |
+        <a href="https://www.w3.org/WAI/WCAG21/quickref/">WCAG 2.1 Quick Reference</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

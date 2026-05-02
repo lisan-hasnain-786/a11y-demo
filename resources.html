@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accessibility Resources - AccessHub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header>
+    <div class="header-container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">♿</div>
+        <span>AccessHub</span>
+      </a>
+
+      <nav role="navigation" aria-label="Main Navigation">
+        <button class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li>
+            <a href="forms.html">Forms</a>
+            <ul class="submenu">
+              <li><a href="forms.html#bad-forms">Inaccessible Forms</a></li>
+              <li><a href="forms.html#good-forms">Accessible Forms</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="components.html">Components</a>
+            <ul class="submenu">
+              <li><a href="components.html#modals">Modals</a></li>
+              <li><a href="components.html#carousels">Carousels</a></li>
+              <li><a href="components.html#tabs">Tabs</a></li>
+              <li><a href="components.html#images">Images</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="wcag.html">WCAG Guidelines</a>
+            <ul class="submenu">
+              <li><a href="wcag.html#principles">Principles</a></li>
+              <li><a href="wcag.html#guidelines">Guidelines</a></li>
+            </ul>
+          </li>
+          <li><a href="best-practices.html">Best Practices</a></li>
+          <li><a href="resources.html">Resources</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="breadcrumbs">
+      <nav aria-label="Breadcrumb">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><span>Resources</span></li>
+        </ul>
+      </nav>
+    </div>
+
+    <section>
+      <h1>Accessibility Resources</h1>
+      <p>Comprehensive collection of tools, guidelines, and learning resources for web accessibility.</p>
+    </section>
+
+    <section>
+      <h2>Official Guidelines & Standards</h2>
+
+      <div class="example-card">
+        <h3><a href="https://www.w3.org/WAI/WCAG21/quickref/">WCAG 2.1 Quick Reference</a></h3>
+        <p>The official W3C Web Content Accessibility Guidelines. The most important resource for understanding accessibility standards and requirements.</p>
+        <ul>
+          <li>Quick reference for all 13 guidelines</li>
+          <li>Success criteria at all conformance levels</li>
+          <li>Links to understanding and techniques documents</li>
+          <li>Searchable and filterable</li>
+        </ul>
+      </div>
+
+      <div class="example-card">
+        <h3><a href="https://www.w3.org/WAI/WCAG21/Understanding/">Understanding WCAG 2.1</a></h3>
+        <p>Detailed explanations of each WCAG guideline with examples and techniques.</p>
+        <ul>
+          <li>Understand intent behind each criterion</li>
+          <li>See examples of conforming and non-conforming content</li>
+          <li>Related techniques and failures</li>
+        </ul>
+      </div>
+
+      <div class="example-card">
+        <h3><a href="https://www.w3.org/WAI/WCAG21/Techniques/">WCAG 2.1 Techniques</a></h3>
+        <p>Specific techniques and code examples for implementing accessible solutions.</p>
+        <ul>
+          <li>HTML, CSS, JavaScript techniques</li>
+          <li>ARIA best practices</li>
+          <li>Common failures to avoid</li>
+        </ul>
+      </div>
+
+      <div class="example-card">
+        <h3><a href="https://www.w3.org/WAI/ARIA/">ARIA Authoring Practices</a></h3>
+        <p>Best practices for using ARIA in web applications.</p>
+        <ul>
+          <li>Role, state, and property usage</li>
+          <li>Widget design patterns</li>
+          <li>Custom component accessibility</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Automated Testing Tools</h2>
+      <p>These tools can automatically scan for accessibility issues. They catch 30-50% of real accessibility problems.</p>
+
+      <div class="example-card">
+        <h3><a href="https://www.deque.com/axe/devtools/">Axe DevTools</a></h3>
+        <p><strong>Best overall automated tool</strong></p>
+        <ul>
+          <li>Browser extension (Chrome, Edge, Firefox, Safari)</li>
+          <li>Scans entire page or specific elements</li>
+          <li>Clear reporting with severity levels</li>
+          <li>Links to fix documentation</li>
+          <li>Free and premium versions</li>
+        </ul>
+      </div>
+
+      <div class="example-card">
+        <h3><a href="https://wave.webaim.org/">WAVE (WebAIM)</a></h3>
+        <p><strong>Visual analysis of accessibility issues</strong></p>
+        <ul>
+          <li>Online tool - no installation needed</li>
+          <li>Browser extension for quick testing</li>
+          <li>Visual indicators on page</li>
+          <li>Shows structure and alt text</li>
+          <li>Free to use</li>
+        </ul>
+      </div>
+
+      <div class="example-card">
+        <h3><a href="https://developers.google.com/web/tools/lighthouse">Lighthouse</a></h3>
+        <p><strong>Integrated in Chrome DevTools</strong></p>
+        <ul>
+          <li>Built into Chrome DevTools (F12 → Lighthouse)</li>
+          <li>Scores accessibility, performance, SEO, best practices</li>
+          <li>Detailed recommendations</li>
+          <li>Can run audits programmatically</li>
+          <li>Free</li>
+        </ul>
+      </div>
+
+      <div class="example-card">
+        <h3><a href="https://www.tpgi.com/accessibility-insights/">Accessibility Insights</a></h3>
+        <p><strong>Microsoft's comprehensive tool</strong></p>
+        <ul>
+          <li>Browser extension (Chrome and Edge)</li>
+          <li>Automated and manual testing</li>
+          <li>WCAG conformance assessment</li>
+          <li>Detailed reports and export options</li>
+          <li>Free</li>
+        </ul>
+      </div>
+
+      <div class="example-card">
+        <h3><a href="https://www.nudevisibility.com/">Nude Visibility</a></h3>
+        <p><strong>Accessibility scanning at scale</strong></p>
+        <ul>
+          <li>Scan multiple pages/entire site</li>
+          <li>Detailed issue reports</li>
+          <li>Trend tracking over time</li>
+          <li>Integration with development workflows</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Color Contrast Tools</h2>
+
+      <div class="example-card">
+        <h3><a href="https://webaim.org/resources/contrastchecker/">WebAIM Contrast Checker</a></h3>
+        <p><strong>Simple and effective</strong></p>
+        <ul>
+          <li>Enter foreground and background colors</li>
+          <li>Instantly see WCAG AA/AAA compliance</li>
+          <li>Shows contrast ratio numbers</li>
+          <li>Preview with actual colors</li>
+          <li>Suggest better color combinations</li>
+        </ul>
+      </div>
+
+      <div class="example-card">
+        <h3><a href="https://www.tpgi.com/color-contrast-checker/">TPGi Colour Contrast Analyzer</a></h3>
+        <p><strong>Professional tool</strong></p>
+        <ul>
+          <li>Desktop application for Mac and Windows</li>
+          <li>Pick colors from screen</li>
+          <li>Test multiple color combinations</li>
+          <li>Advanced analysis options</li>
+        </ul>
+      </div>
+
+      <div class="example-card">
+        <h3><a href="https://colourcontrast.cc/">Colour Contrast Checker</a></h3>
+        <p><strong>Visual and detailed</strong></p>
+        <ul>
+          <li>Visual representation of contrast levels</li>
+          <li>Shows preview text at actual size</li>
+          <li>WCAG level indicators</li>
+          <li>Color palette generator</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Screen Readers (for Testing)</h2>
+
+      <div class="example-card">
+        <h3><a href="https://www.nvaccess.org/">NVDA (NonVisual Desktop Access)</a></h3>
+        <p><strong>Free, open-source (Windows)</strong></p>
+        <ul>
+          <li>Most popular free screen reader</li>
+          <li>Windows only</li>
+          <li>Completely free and open source</li>
+          <li>Good for testing</li>
+          <li>Large user community</li>
+        </ul>
+      </div>
+
+      <div class="example-card">
+        <h3>VoiceOver (macOS/iOS)</h3>
+        <p><strong>Built into Apple devices</strong></p>
+        <ul>
+          <li>Pre-installed on Mac, iPad, iPhone</li>
+          <li>Free to use for testing</li>
+          <li>Enable with Cmd+F5 on Mac</li>
+          <li>Good for mobile testing</li>
+        </ul>
+      </div>
+
+      <div class="example-card">
+        <h3><a href="https://www.freedomscientific.com/products/software/jaws/">JAWS</a></h3>
+        <p><strong>Professional screen reader (Windows)</strong></p>
+        <ul>
+          <li>Most widely used by professionals</li>
+          <li>Windows only</li>
+          <li>Commercial license ($90-$1,200)</li>
+          <li>Free trial available</li>
+          <li>Most comprehensive feature set</li>
+        </ul>
+      </div>
+
+      <div class="example-card">
+        <h3><a href="https://www.freedomscientific.com/products/software/nvda/">JAWS Free Edition</a></h3>
+        <p><strong>Limited free version of JAWS</strong></p>
+        <ul>
+          <li>Windows only</li>
+          <li>Free but with limitations</li>
+          <li>Good for testing basic accessibility</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Learning Resources</h2>
+
+      <div class="example-card">
+        <h3><a href="https://www.w3.org/WAI/fundamentals/">W3C WAI - Accessibility Fundamentals</a></h3>
+        <p>Introduction to web accessibility basics and principles.</p>
+      </div>
+
+      <div class="example-card">
+        <h3><a href="https://webaim.org/">WebAIM (Web Accessibility in Mind)</a></h3>
+        <p>Comprehensive accessibility articles, tutorials, and tools.</p>
+        <ul>
+          <li>Articles on all accessibility topics</li>
+          <li>Forum for accessibility questions</li>
+          <li>Free resources and tools</li>
+        </ul>
+      </div>
+
+      <div class="example-card">
+        <h3><a href="https://a11ycasts.com/">A11ycasts - Web Accessibility by Google Chrome</a></h3>
+        <p><strong>Video tutorials on accessibility</strong></p>
+        <ul>
+          <li>5-10 minute video lessons</li>
+          <li>Covers specific accessibility topics</li>
+          <li>Free on YouTube</li>
+          <li>Great for visual learners</li>
+        </ul>
+      </div>
+
+      <div class="example-card">
+        <h3><a href="https://www.udacity.com/course/web-accessibility--ud891">Udacity: Web Accessibility</a></h3>
+        <p><strong>Free online course</strong></p>
+        <ul>
+          <li>Comprehensive course on web accessibility</li>
+          <li>Combines video and interactive lessons</li>
+          <li>Free to audit</li>
+          <li>Certificate available</li>
+        </ul>
+      </div>
+
+      <div class="example-card">
+        <h3><a href="https://www.smashingmagazine.com/accessibility/">Smashing Magazine - Accessibility</a></h3>
+        <p><strong>High-quality articles</strong></p>
+        <ul>
+          <li>In-depth accessibility articles</li>
+          <li>Case studies and best practices</li>
+          <li>Regular updates</li>
+          <li>Professional perspective</li>
+        </ul>
+      </div>
+
+      <div class="example-card">
+        <h3><a href="https://www.deque.com/blog/">Deque Blog</a></h3>
+        <p><strong>Accessibility news and tips</strong></p>
+        <ul>
+          <li>Latest accessibility news</li>
+          <li>Tool reviews and tutorials</li>
+          <li>WCAG updates and guidance</li>
+          <li>Industry insights</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Laws & Regulations</h2>
+
+      <div class="example-card">
+        <h3><a href="https://www.ada.gov/">Americans with Disabilities Act (ADA)</a></h3>
+        <p><strong>US Law</strong></p>
+        <ul>
+          <li>Title III requires web accessibility</li>
+          <li>WCAG 2.0 Level AA is referenced standard</li>
+          <li>Applies to businesses and nonprofits</li>
+          <li>Enforced through complaints and lawsuits</li>
+        </ul>
+      </div>
+
+      <div class="example-card">
+        <h3><a href="https://www.section508.gov/">Section 508 Amendment</a></h3>
+        <p><strong>US Federal Law</strong></p>
+        <ul>
+          <li>Requires accessibility for federal agencies and contractors</li>
+          <li>WCAG 2.0 Level AA is required standard</li>
+          <li>More strict than ADA</li>
+        </ul>
+      </div>
+
+      <div class="example-card">
+        <h3><a href="https://digital-strategy.ec.europa.eu/en/policies/european-accessibility-act">European Accessibility Act</a></h3>
+        <p><strong>European Union Law</strong></p>
+        <ul>
+          <li>Harmonizes accessibility requirements across EU</li>
+          <li>Based on EN 301 549 standard</li>
+          <li>Applies to digital products and services</li>
+        </ul>
+      </div>
+
+      <div class="example-card">
+        <h3><a href="https://www.ontario.ca/laws/statute/05a11">Accessibility for Ontarians with Disabilities Act (AODA)</a></h3>
+        <p><strong>Canadian Law (Ontario)</strong></p>
+        <ul>
+          <li>Requires WCAG 2.0 Level AA compliance</li>
+          <li>Applies to all website owners and operators</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Component Libraries & Templates</h2>
+
+      <div class="example-card">
+        <h3><a href="https://www.w3.org/WAI/ARIA/apg/patterns/">ARIA Design Patterns</a></h3>
+        <p>Official patterns for accessible widgets and components.</p>
+        <ul>
+          <li>Tabs, sliders, menus, dialogs, etc.</li>
+          <li>Complete HTML and JavaScript examples</li>
+          <li>Best practices for accessibility</li>
+          <li>Keyboard navigation guidance</li>
+        </ul>
+      </div>
+
+      <div class="example-card">
+        <h3><a href="https://www.radix-ui.com/">Radix UI</a></h3>
+        <p><strong>Accessible React component library</strong></p>
+        <ul>
+          <li>Built with accessibility in mind</li>
+          <li>Headless components</li>
+          <li>ARIA compliant</li>
+          <li>Works with multiple design systems</li>
+        </ul>
+      </div>
+
+      <div class="example-card">
+        <h3><a href="https://reach.tech/">Reach UI</a></h3>
+        <p><strong>Accessible React components</strong></p>
+        <ul>
+          <li>Pre-built accessible components</li>
+          <li>Focus management built-in</li>
+          <li>Good documentation</li>
+        </ul>
+      </div>
+
+      <div class="example-card">
+        <h3><a href="https://headlessui.com/">Headless UI</a></h3>
+        <p><strong>Unstyled, accessible components</strong></p>
+        <ul>
+          <li>For React and Vue</li>
+          <li>Accessibility features built-in</li>
+          <li>Fully customizable styling</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Browser Extensions for Testing</h2>
+
+      <div class="example-card">
+        <h3><a href="https://www.deque.com/axe/devtools/">Axe DevTools</a></h3>
+        <p>Chrome, Edge, Firefox, Safari - Automated accessibility testing</p>
+      </div>
+
+      <div class="example-card">
+        <h3><a href="https://wave.webaim.org/extension/">WAVE Extension</a></h3>
+        <p>Chrome, Firefox - Visual accessibility checker</p>
+      </div>
+
+      <div class="example-card">
+        <h3><a href="https://www.tpgi.com/accessibility-insights/">Accessibility Insights</a></h3>
+        <p>Chrome, Edge - Comprehensive accessibility testing</p>
+      </div>
+
+      <div class="example-card">
+        <h3><a href="https://www.nvda-project.org/">NVDA Screen Reader</a></h3>
+        <p>Windows - Free screen reader for testing</p>
+      </div>
+
+      <div class="example-card">
+        <h3><a href="https://www.tpgi.com/color-contrast-checker/">TPGI Contrast Checker</a></h3>
+        <p>Chrome - Color contrast checking</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Online Courses & Certifications</h2>
+
+      <div class="example-card">
+        <h3><a href="https://www.udacity.com/course/web-accessibility--ud891">Udacity: Web Accessibility</a></h3>
+        <p>Free course covering accessibility fundamentals</p>
+      </div>
+
+      <div class="example-card">
+        <h3><a href="https://www.coursera.org/learn/web-accessibility">Coursera: Web Accessibility</a></h3>
+        <p>University of Michigan course on accessibility</p>
+      </div>
+
+      <div class="example-card">
+        <h3><a href="https://www.iiba.org/content/iiba-global-commitment-accessibility-agenda">IIBA: Accessibility Professional</a></h3>
+        <p>Professional certification in accessibility</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Communities & Forums</h2>
+
+      <div class="example-card">
+        <h3><a href="https://webaim.org/discussion/">WebAIM Forum</a></h3>
+        <p>Active forum for accessibility questions and discussions</p>
+      </div>
+
+      <div class="example-card">
+        <h3><a href="https://www.w3.org/WAI/help-and-get-involved/">W3C WAI Community</a></h3>
+        <p>Official W3C accessibility community</p>
+      </div>
+
+      <div class="example-card">
+        <h3><a href="https://www.reddit.com/r/accessibility/">Reddit: r/accessibility</a></h3>
+        <p>Community for accessibility discussions</p>
+      </div>
+
+      <div class="example-card">
+        <h3><a href="https://twitter.com/search?q=%23a11y">#A11y on Twitter</a></h3>
+        <p>Active accessibility community on Twitter (a11y = accessibility)</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Books on Accessibility</h2>
+
+      <ul>
+        <li><strong><a href="https://www.oreilly.com/library/view/web-accessibility/9781491977089/">Web Accessibility: Web Standards and Regulatory Compliance</a></strong> by Jim Thatcher, Shawn Lawton Henry, et al.</li>
+        <li><strong><a href="https://www.smashingmagazine.com/printed-books/inclusive-design-patterns/">Inclusive Design Patterns</a></strong> by Heydon Pickering</li>
+        <li><strong><a href="https://www.oreilly.com/library/view/learning-web-accessibility/9781491966372/">Learning Web Accessibility</a></strong> by Simeon Underwood</li>
+        <li><strong><a href="https://www.oreilly.com/library/view/web-standards/0596007280/">Web Standards Mastery</a></strong> by Molly Holzschlag</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Testing Checklist for This Site</h2>
+      <p>Try these tests on AccessHub to see accessibility in action:</p>
+
+      <div class="alert alert-info">
+        <h3>Keyboard Testing</h3>
+        <ol>
+          <li>Press Tab immediately to see the skip link</li>
+          <li>Press Tab again to focus the logo link</li>
+          <li>Press Tab to navigate through the navigation menu</li>
+          <li>Observe the golden focus indicators</li>
+          <li>Try arrow keys in the navigation - submenus expand automatically</li>
+          <li>Go to Forms page and tab through form fields</li>
+          <li>Try the keyboard trap example with Shift+Tab to escape</li>
+        </ol>
+      </div>
+
+      <div class="alert alert-info">
+        <h3>Screen Reader Testing</h3>
+        <ol>
+          <li>Enable VoiceOver (Mac: Cmd+F5) or NVDA (Windows)</li>
+          <li>Navigate to the navigation - listen to how it's announced</li>
+          <li>Try navigating by headings (H key in most readers)</li>
+          <li>Try navigating by landmarks (L key)</li>
+          <li>Go to Forms page and listen to form labels</li>
+          <li>Notice how lists and groups are announced</li>
+        </ol>
+      </div>
+
+      <div class="alert alert-info">
+        <h3>Visual Testing</h3>
+        <ol>
+          <li>Check color contrast with WebAIM Contrast Checker</li>
+          <li>Zoom to 200% (Ctrl/Cmd + +) - no content loss</li>
+          <li>Try reading with Windows High Contrast mode</li>
+          <li>Check on mobile devices - test touch targets</li>
+          <li>Run Axe DevTools - should show no critical issues</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2024 AccessHub - Web Accessibility Education. This site demonstrates accessibility concepts and WCAG 2.1 Level AA compliance.</p>
+      <p>
+        <a href="#">Privacy Policy</a> | 
+        <a href="#">Contact Us</a> | 
+        <a href="https://www.w3.org/WAI/">W3C WAI</a> |
+        <a href="https://www.w3.org/WAI/WCAG21/quickref/">WCAG 2.1 Quick Reference</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

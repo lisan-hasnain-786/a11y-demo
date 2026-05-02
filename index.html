@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Accessibility Demo - Learn WCAG Best Practices</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header>
+    <div class="header-container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">♿</div>
+        <span>AccessHub</span>
+      </a>
+
+      <nav role="navigation" aria-label="Main Navigation">
+        <button class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+        <ul>
+          <li>
+            <a href="index.html">Home</a>
+          </li>
+          <li>
+            <a href="forms.html">Forms</a>
+            <ul class="submenu">
+              <li><a href="forms.html#bad-forms">Inaccessible Forms</a></li>
+              <li><a href="forms.html#good-forms">Accessible Forms</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="components.html">Components</a>
+            <ul class="submenu">
+              <li><a href="components.html#modals">Modals</a></li>
+              <li><a href="components.html#carousels">Carousels</a></li>
+              <li><a href="components.html#tabs">Tabs</a></li>
+              <li><a href="components.html#images">Images</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="wcag.html">WCAG Guidelines</a>
+            <ul class="submenu">
+              <li><a href="wcag.html#principles">Principles</a></li>
+              <li><a href="wcag.html#guidelines">Guidelines</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="best-practices.html">Best Practices</a>
+          </li>
+          <li>
+            <a href="resources.html">Resources</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="breadcrumbs">
+      <nav aria-label="Breadcrumb">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <section>
+      <h1>Welcome to AccessHub</h1>
+      <p>Your comprehensive guide to understanding and implementing web accessibility standards. This website demonstrates both inaccessible and accessible implementations of common web components.</p>
+    </section>
+
+    <section>
+      <h2>What is Web Accessibility?</h2>
+      <p>Web accessibility means that people with disabilities can use the web. More specifically, web accessibility means that people with disabilities can perceive, understand, navigate, and interact with the web, and that they can contribute to the web.</p>
+      
+      <p>Accessibility features benefit people of all ages, including:</p>
+      <ul>
+        <li><strong>People with visual impairments</strong> using screen readers or magnification tools</li>
+        <li><strong>People with hearing impairments</strong> needing captions and transcripts</li>
+        <li><strong>People with motor impairments</strong> who rely on keyboard navigation</li>
+        <li><strong>People with cognitive disabilities</strong> requiring clear, simple language</li>
+        <li><strong>Elderly users</strong> with age-related disabilities</li>
+        <li><strong>Users in temporary situations</strong> like a broken arm or poor lighting</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Website Structure</h2>
+      <p>This website is organized into several sections, each demonstrating specific accessibility concepts:</p>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+        <div class="example-card">
+          <h3>Forms Page</h3>
+          <p>Learn about form accessibility including:</p>
+          <ul>
+            <li>Proper label associations</li>
+            <li>Form instructions and hints</li>
+            <li>Error messages</li>
+            <li>Required field indicators</li>
+            <li>Keyboard navigation</li>
+          </ul>
+          <a href="forms.html" class="button">View Forms Examples</a>
+        </div>
+
+        <div class="example-card">
+          <h3>Components Page</h3>
+          <p>Explore interactive component accessibility:</p>
+          <ul>
+            <li>Modals and dialogs</li>
+            <li>Carousels</li>
+            <li>Tab panels</li>
+            <li>Images and alt text</li>
+            <li>Keyboard traps</li>
+          </ul>
+          <a href="components.html" class="button">View Components</a>
+        </div>
+
+        <div class="example-card">
+          <h3>WCAG Guidelines</h3>
+          <p>Understand the Web Content Accessibility Guidelines:</p>
+          <ul>
+            <li>The four principles (POUR)</li>
+            <li>Conformance levels (A, AA, AAA)</li>
+            <li>Success criteria</li>
+            <li>Common failures</li>
+            <li>Testing requirements</li>
+          </ul>
+          <a href="wcag.html" class="button">View WCAG Guidelines</a>
+        </div>
+
+        <div class="example-card">
+          <h3>Best Practices</h3>
+          <p>Learn the best ways to implement accessibility:</p>
+          <ul>
+            <li>Semantic HTML</li>
+            <li>ARIA best practices</li>
+            <li>Color contrast</li>
+            <li>Keyboard navigation</li>
+            <li>Screen reader testing</li>
+          </ul>
+          <a href="best-practices.html" class="button">View Best Practices</a>
+        </div>
+
+        <div class="example-card">
+          <h3>Resources</h3>
+          <p>Additional resources for learning accessibility:</p>
+          <ul>
+            <li>Testing tools</li>
+            <li>External resources</li>
+            <li>Documentation links</li>
+            <li>Community resources</li>
+            <li>Further reading</li>
+          </ul>
+          <a href="resources.html" class="button">View Resources</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Key Accessibility Features of This Site</h2>
+      
+      <h3>Keyboard Navigation</h3>
+      <p>Try pressing <kbd>Tab</kbd> to navigate through the site. You should see clear focus indicators (golden outlines) around interactive elements. The main navigation automatically opens submenus when focused via keyboard.</p>
+
+      <h3>Skip Link</h3>
+      <p>Press <kbd>Tab</kbd> immediately when the page loads to see the skip link. This allows users to jump directly to the main content without navigating through the header.</p>
+
+      <h3>Color Contrast</h3>
+      <p>All text meets WCAG AA color contrast requirements (4.5:1 for normal text, 3:1 for large text). This benefits users with low vision and makes content readable in various lighting conditions.</p>
+
+      <h3>Focus Indicators</h3>
+      <p>This site uses a distinctive golden focus outline with proper spacing to ensure keyboard users can clearly see what element is focused at all times.</p>
+
+      <h3>Semantic HTML</h3>
+      <p>The site uses proper semantic HTML elements (nav, main, section, h1-h6) which helps screen reader users understand the page structure.</p>
+
+      <h3>Responsive Design</h3>
+      <p>The site is fully responsive and works on mobile, tablet, and desktop devices. All functionality is accessible on touchscreen devices without requiring hover interactions.</p>
+    </section>
+
+    <section>
+      <h2>WCAG 2.1 Level AA Compliance</h2>
+      <p>This website aims to demonstrate compliance with <a href="https://www.w3.org/WAI/WCAG21/quickref/">WCAG 2.1 Level AA standards</a>. The accessibility issues shown on this site are intentional for educational purposes.</p>
+
+      <h3>The Four Principles (POUR)</h3>
+      <dl>
+        <dt><strong>Perceivable</strong></dt>
+        <dd>Information must be presented in a way that users can perceive it. This includes proper alt text for images, captions for videos, and sufficient color contrast.</dd>
+        
+        <dt><strong>Operable</strong></dt>
+        <dd>Users must be able to interact with all functionality using a keyboard. Components should be navigable and not contain keyboard traps.</dd>
+        
+        <dt><strong>Understandable</strong></dt>
+        <dd>Users must be able to understand the content and interface. Text should be clear, instructions should be provided, and forms should be clearly labeled.</dd>
+        
+        <dt><strong>Robust</strong></dt>
+        <dd>Content must be compatible with current and future assistive technologies. This means using semantic HTML and proper ARIA attributes.</dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Quick Accessibility Audit Checklist</h2>
+      <p>Before launching a website, check these key accessibility requirements:</p>
+
+      <ul>
+        <li>✓ All images have descriptive alt text</li>
+        <li>✓ All form inputs have associated labels</li>
+        <li>✓ Color is not the only way to convey information</li>
+        <li>✓ Color contrast meets WCAG AA standards (4.5:1)</li>
+        <li>✓ All functionality is keyboard accessible</li>
+        <li>✓ No keyboard traps exist</li>
+        <li>✓ Focus indicators are clearly visible</li>
+        <li>✓ Page structure uses proper heading hierarchy</li>
+        <li>✓ Links have descriptive text (not "click here")</li>
+        <li>✓ Form errors are clearly identified and described</li>
+        <li>✓ Videos have captions and transcripts</li>
+        <li>✓ Text is readable at 200% zoom</li>
+        <li>✓ Mobile touch targets are at least 44x44 pixels</li>
+        <li>✓ Animated content can be paused</li>
+        <li>✓ Site passes automated accessibility testing tools</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Using This Site as an Educational Tool</h2>
+      <p>This website includes intentional accessibility violations to help you understand common mistakes. Each page shows:</p>
+
+      <div class="alert alert-info">
+        <strong>Bad Examples (Inaccessible)</strong> - Marked with a red border and labeled clearly, showing what NOT to do
+      </div>
+
+      <div class="alert alert-success">
+        <strong>Good Examples (Accessible)</strong> - Marked with a green border and labeled clearly, showing best practices
+      </div>
+
+      <p>You can use assistive technologies like screen readers to test these examples. Try:</p>
+      <ul>
+        <li><strong>On Mac:</strong> VoiceOver (Cmd+F5)</li>
+        <li><strong>On Windows:</strong> NVDA (free) or JAWS</li>
+        <li><strong>Chrome/Edge:</strong> Axe DevTools extension</li>
+        <li><strong>Firefox:</strong> WebAIM Color Contrast Checker</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Get Started</h2>
+      <p>Ready to learn about web accessibility? Start by exploring one of our pages:</p>
+      <ul>
+        <li><a href="forms.html">Forms and Labels</a> - Learn proper form accessibility</li>
+        <li><a href="components.html">Interactive Components</a> - Explore accessible widgets</li>
+        <li><a href="wcag.html">WCAG Guidelines</a> - Understand the standards</li>
+        <li><a href="best-practices.html">Best Practices</a> - Learn implementation strategies</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2024 AccessHub - Web Accessibility Education. This site is built to demonstrate accessibility concepts and WCAG 2.1 Level AA compliance.</p>
+      <p>
+        <a href="#">Privacy Policy</a> | 
+        <a href="#">Contact Us</a> | 
+        <a href="https://www.w3.org/WAI/">W3C WAI</a> |
+        <a href="https://www.w3.org/WAI/WCAG21/quickref/">WCAG 2.1 Quick Reference</a>
+      </p>
+      <p>This educational site is provided as-is for learning purposes.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

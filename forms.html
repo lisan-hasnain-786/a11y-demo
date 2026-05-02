@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Accessibility Examples - AccessHub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header>
+    <div class="header-container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">♿</div>
+        <span>AccessHub</span>
+      </a>
+
+      <nav role="navigation" aria-label="Main Navigation">
+        <button class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li>
+            <a href="forms.html">Forms</a>
+            <ul class="submenu">
+              <li><a href="#bad-forms">Inaccessible Forms</a></li>
+              <li><a href="#good-forms">Accessible Forms</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="components.html">Components</a>
+            <ul class="submenu">
+              <li><a href="components.html#modals">Modals</a></li>
+              <li><a href="components.html#carousels">Carousels</a></li>
+              <li><a href="components.html#tabs">Tabs</a></li>
+              <li><a href="components.html#images">Images</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="wcag.html">WCAG Guidelines</a>
+            <ul class="submenu">
+              <li><a href="wcag.html#principles">Principles</a></li>
+              <li><a href="wcag.html#guidelines">Guidelines</a></li>
+            </ul>
+          </li>
+          <li><a href="best-practices.html">Best Practices</a></li>
+          <li><a href="resources.html">Resources</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="breadcrumbs">
+      <nav aria-label="Breadcrumb">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><span>Forms</span></li>
+        </ul>
+      </nav>
+    </div>
+
+    <section>
+      <h1>Form Accessibility</h1>
+      <p>Forms are one of the most critical accessibility challenges on the web. This page demonstrates common accessibility issues with forms and shows how to implement them correctly.</p>
+    </section>
+
+    <section id="bad-forms">
+      <h2>❌ Inaccessible Form Examples</h2>
+      <p>The following forms contain common accessibility mistakes. Try to navigate them using only your keyboard (Tab and Arrow keys) and see how difficult it is without a mouse.</p>
+
+      <div class="example-card bad">
+        <span class="example-label bad">Bad Example</span>
+        <h3>Missing Labels (No Accessible Names)</h3>
+        <p>This is one of the most critical issues - form fields without labels that screen readers can understand. Users won't know what each field is for.</p>
+
+        <form style="max-width: 500px;">
+          <div class="form-group">
+            <!-- BAD: Input with no label -->
+            <input type="text" placeholder="Enter your name">
+          </div>
+
+          <div class="form-group">
+            <!-- BAD: Label not associated with input -->
+            Email Address:
+            <input type="email">
+          </div>
+
+          <div class="form-group">
+            <!-- BAD: Using placeholder instead of label -->
+            <input type="password" placeholder="Password">
+          </div>
+
+          <div class="form-group">
+            <button type="submit">Send</button>
+          </div>
+        </form>
+
+        <details style="margin-top: 1rem;">
+          <summary>Why this is bad</summary>
+          <ul>
+            <li>Screen reader users can't determine what each field is for</li>
+            <li>Placeholders disappear when user starts typing</li>
+            <li>Labels not associated with inputs don't help keyboard users</li>
+            <li>No error handling or validation messages</li>
+            <li>Mobile users can't benefit from label to field association</li>
+          </ul>
+        </details>
+      </div>
+
+      <div class="example-card bad">
+        <span class="example-label bad">Bad Example</span>
+        <h3>Ungrouped Radio Buttons</h3>
+        <p>Radio buttons without proper grouping - screen reader users can't tell these options are related or what the question is.</p>
+
+        <form style="max-width: 500px;">
+          <div class="form-group">
+            <div class="radio-option">
+              <input type="radio" id="bad-radio1" name="bad_choice">
+              <label for="bad-radio1" style="margin-bottom: 0;">Option 1</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" id="bad-radio2" name="bad_choice">
+              <label for="bad-radio2" style="margin-bottom: 0;">Option 2</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" id="bad-radio3" name="bad_choice">
+              <label for="bad-radio3" style="margin-bottom: 0;">Option 3</label>
+            </div>
+          </div>
+          <button type="submit">Submit</button>
+        </form>
+
+        <details style="margin-top: 1rem;">
+          <summary>Why this is bad</summary>
+          <ul>
+            <li>No fieldset and legend to group related options</li>
+            <li>Screen reader users don't hear the question being asked</li>
+            <li>No clear relationship between the options</li>
+            <li>Keyboard users don't know this is a group of related choices</li>
+          </ul>
+        </details>
+      </div>
+
+      <div class="example-card bad">
+        <span class="example-label bad">Bad Example</span>
+        <h3>No Submit Button or Form Instructions</h3>
+        <p>This form lacks clear instructions and has no submit button, leaving users unsure about what to do.</p>
+
+        <form style="max-width: 500px;">
+          <div class="form-group">
+            <input type="text" placeholder="Name">
+          </div>
+          <div class="form-group">
+            <input type="email" placeholder="Email">
+          </div>
+          <div class="form-group">
+            <input type="checkbox" id="bad-check">
+            <label for="bad-check" style="margin-bottom: 0;">Do you want updates?</label>
+          </div>
+          <!-- No submit button! -->
+        </form>
+
+        <details style="margin-top: 1rem;">
+          <summary>Why this is bad</summary>
+          <ul>
+            <li>No submit button means users don't know how to send the form</li>
+            <li>No instructions about required fields or format</li>
+            <li>Keyboard users can't tab to a submit button</li>
+            <li>Screen reader users won't hear how to complete the action</li>
+            <li>Unclear if Enter key will submit or just move to next field</li>
+          </ul>
+        </details>
+      </div>
+
+      <div class="example-card bad">
+        <span class="example-label bad">Bad Example</span>
+        <h3>Keyboard Trap</h3>
+        <p>You can enter this field, but you cannot escape it using keyboard navigation. Try pressing Tab to get trapped, then Shift+Tab to escape.</p>
+
+        <div id="keyboard-trap" style="padding: 1rem; background-color: #ffe6e6; border: 2px solid #c92a2a; border-radius: 4px;">
+          <p><strong>⚠️ WARNING: You are in a keyboard trap!</strong> Press Shift+Tab to escape.</p>
+          <button type="button">Button 1</button>
+          <button type="button">Button 2</button>
+          <button type="button">Button 3 (Tab here gets stuck)</button>
+        </div>
+
+        <details style="margin-top: 1rem;">
+          <summary>Why this is bad</summary>
+          <ul>
+            <li>Keyboard users can get stuck and unable to navigate away</li>
+            <li>Screen reader users may not know how to escape</li>
+            <li>Violates WCAG 2.1 Success Criterion 2.1.2 (No Keyboard Trap)</li>
+            <li>Makes website unusable for keyboard-dependent users</li>
+          </ul>
+        </details>
+      </div>
+
+      <div class="example-card bad">
+        <span class="example-label bad">Bad Example</span>
+        <h3>No Error Messages or Field Instructions</h3>
+        <p>This form doesn't tell users what format is expected or what they did wrong.</p>
+
+        <form style="max-width: 500px;">
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="text" placeholder="Enter phone number">
+            <small>(Format not specified - is it (123) 456-7890 or 123-456-7890 or something else?)</small>
+          </div>
+          <div class="form-group">
+            <label>Birth Date</label>
+            <input type="text" placeholder="Date">
+            <small>(User doesn't know if it should be MM/DD/YYYY or DD/MM/YYYY)</small>
+          </div>
+          <div class="form-group">
+            <label><input type="checkbox"> I agree to terms (Required)</label>
+            <small>(Required marked in text, not semantically)</small>
+          </div>
+          <button type="submit">Submit</button>
+        </form>
+
+        <details style="margin-top: 1rem;">
+          <summary>Why this is bad</summary>
+          <ul>
+            <li>No clear format requirements shown with the field</li>
+            <li>Required fields not indicated with proper asterisk or ARIA</li>
+            <li>Instructions hidden in small text that's hard to see and miss by screen readers</li>
+            <li>No programmatic way to indicate required fields to assistive tech</li>
+            <li>Users will guess at format and get errors they don't understand</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <section id="good-forms">
+      <h2>✅ Accessible Form Examples</h2>
+      <p>The following forms demonstrate accessibility best practices. Navigate with keyboard and try with a screen reader to see the difference.</p>
+
+      <div class="example-card good">
+        <span class="example-label good">Good Example</span>
+        <h3>Proper Labels with Associated Fields</h3>
+        <p>Every form field has a properly associated label. Screen readers will announce what each field is for, and clicking the label focuses the field.</p>
+
+        <form style="max-width: 500px;">
+          <div class="form-group">
+            <label for="good-name">Full Name *</label>
+            <input type="text" id="good-name" name="name" required aria-required="true">
+            <small>Enter your full legal name</small>
+          </div>
+
+          <div class="form-group">
+            <label for="good-email">Email Address *</label>
+            <input type="email" id="good-email" name="email" required aria-required="true">
+            <small>We'll use this to contact you</small>
+          </div>
+
+          <div class="form-group">
+            <label for="good-phone">Phone Number</label>
+            <input type="tel" id="good-phone" name="phone" aria-describedby="phone-format">
+            <small id="phone-format">Format: (123) 456-7890</small>
+          </div>
+
+          <div class="form-group">
+            <label for="good-message">Message *</label>
+            <textarea id="good-message" name="message" required aria-required="true"></textarea>
+            <small>Maximum 500 characters</small>
+          </div>
+
+          <button type="submit">Submit Form</button>
+        </form>
+
+        <details style="margin-top: 1rem;">
+          <summary>Why this is good</summary>
+          <ul>
+            <li>Each input has a <code>&lt;label&gt;</code> with matching <code>for</code> attribute</li>
+            <li>Labels describe the purpose of each field</li>
+            <li>Required fields marked with asterisk AND <code>required</code> attribute and <code>aria-required="true"</code></li>
+            <li><code>aria-describedby</code> links format information to the field</li>
+            <li>Screen readers announce everything needed to complete the form</li>
+            <li>Keyboard users can click labels to focus fields</li>
+          </ul>
+        </details>
+      </div>
+
+      <div class="example-card good">
+        <span class="example-label good">Good Example</span>
+        <h3>Properly Grouped Radio Buttons</h3>
+        <p>Using fieldset and legend to group related options. Screen reader users hear the question and understand the options are related.</p>
+
+        <form style="max-width: 500px;">
+          <fieldset>
+            <legend>How often do you exercise? *</legend>
+            <p><small>Select one option</small></p>
+            
+            <div class="radio-option">
+              <input type="radio" id="good-exercise1" name="exercise" value="daily" required>
+              <label for="good-exercise1" style="margin-bottom: 0;">Daily</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" id="good-exercise2" name="exercise" value="weekly" required>
+              <label for="good-exercise2" style="margin-bottom: 0;">Several times a week</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" id="good-exercise3" name="exercise" value="monthly" required>
+              <label for="good-exercise3" style="margin-bottom: 0;">Once a month</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" id="good-exercise4" name="exercise" value="never" required>
+              <label for="good-exercise4" style="margin-bottom: 0;">Never</label>
+            </div>
+          </fieldset>
+
+          <fieldset style="margin-top: 1.5rem;">
+            <legend>Which activities interest you? *</legend>
+            <p><small>Select all that apply</small></p>
+            
+            <div class="checkbox-option">
+              <input type="checkbox" id="good-activity1" name="activities" value="running">
+              <label for="good-activity1" style="margin-bottom: 0;">Running</label>
+            </div>
+            <div class="checkbox-option">
+              <input type="checkbox" id="good-activity2" name="activities" value="swimming">
+              <label for="good-activity2" style="margin-bottom: 0;">Swimming</label>
+            </div>
+            <div class="checkbox-option">
+              <input type="checkbox" id="good-activity3" name="activities" value="cycling">
+              <label for="good-activity3" style="margin-bottom: 0;">Cycling</label>
+            </div>
+            <div class="checkbox-option">
+              <input type="checkbox" id="good-activity4" name="activities" value="yoga">
+              <label for="good-activity4" style="margin-bottom: 0;">Yoga</label>
+            </div>
+          </fieldset>
+
+          <button type="submit" style="margin-top: 1.5rem;">Submit</button>
+        </form>
+
+        <details style="margin-top: 1rem;">
+          <summary>Why this is good</summary>
+          <ul>
+            <li><code>&lt;fieldset&gt;</code> groups related options semantically</li>
+            <li><code>&lt;legend&gt;</legend></code> provides context for the group</li>
+            <li>Screen readers announce "How often do you exercise?" before each radio button</li>
+            <li>Clear instructions say "Select one option" for radio buttons and "Select all that apply" for checkboxes</li>
+            <li>Each option has its own label for easy clicking</li>
+            <li>Meets WCAG guideline for grouping related form controls</li>
+          </ul>
+        </details>
+      </div>
+
+      <div class="example-card good">
+        <span class="example-label good">Good Example</span>
+        <h3>Clear Form with Submit Button and Instructions</h3>
+        <p>This form clearly guides users through what's needed, with a prominent submit button and clear instructions.</p>
+
+        <form style="max-width: 500px;">
+          <div class="alert alert-info">
+            <strong>Form Instructions:</strong> All fields marked with <strong>*</strong> are required. We'll respond to your inquiry within 24 business hours.
+          </div>
+
+          <div class="form-group">
+            <label for="good-form-name">Your Name *</label>
+            <input type="text" id="good-form-name" name="name" required aria-required="true">
+          </div>
+
+          <div class="form-group">
+            <label for="good-form-email">Your Email *</label>
+            <input type="email" id="good-form-email" name="email" required aria-required="true">
+          </div>
+
+          <div class="form-group">
+            <label for="good-form-subject">Subject *</label>
+            <select id="good-form-subject" name="subject" required aria-required="true">
+              <option value="">-- Please select a subject --</option>
+              <option value="billing">Billing Question</option>
+              <option value="technical">Technical Support</option>
+              <option value="general">General Inquiry</option>
+              <option value="feedback">Feedback or Suggestion</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="good-form-message">Your Message *</label>
+            <textarea id="good-form-message" name="message" required aria-required="true" aria-describedby="msg-help"></textarea>
+            <small id="msg-help">Please provide as much detail as possible</small>
+          </div>
+
+          <fieldset>
+            <legend>How would you like us to contact you?</legend>
+            <div class="checkbox-option">
+              <input type="checkbox" id="good-form-email-contact" name="contact-preference" value="email" checked>
+              <label for="good-form-email-contact" style="margin-bottom: 0;">Email</label>
+            </div>
+            <div class="checkbox-option">
+              <input type="checkbox" id="good-form-phone-contact" name="contact-preference" value="phone">
+              <label for="good-form-phone-contact" style="margin-bottom: 0;">Phone</label>
+            </div>
+          </fieldset>
+
+          <button type="submit">Send Inquiry</button>
+          <button type="reset" style="background-color: #999; margin-left: 1rem;">Clear Form</button>
+        </form>
+
+        <details style="margin-top: 1rem;">
+          <summary>Why this is good</summary>
+          <ul>
+            <li>Form instructions at the top explain what's required and what will happen</li>
+            <li>Prominent submit button clearly shows how to complete the action</li>
+            <li>All fields have associated labels and helper text</li>
+            <li>Select dropdown has descriptive label and placeholder option</li>
+            <li>Both Submit and Clear buttons provided with clear purposes</li>
+            <li>Keyboard users can easily navigate all fields and controls</li>
+            <li>Screen reader users hear all instructions and field purposes</li>
+          </ul>
+        </details>
+      </div>
+
+      <div class="example-card good">
+        <span class="example-label good">Good Example</span>
+        <h3>Form Error Handling</h3>
+        <p>When form validation fails, clear error messages explain what's wrong and how to fix it. Try submitting without filling fields.</p>
+
+        <form style="max-width: 500px;" id="error-form">
+          <div class="form-group">
+            <label for="error-name">Name *</label>
+            <input type="text" id="error-name" name="name" required aria-required="true" aria-describedby="name-error">
+            <div id="name-error" class="error" role="alert" style="display: none;">Name is required and must be at least 2 characters</div>
+          </div>
+
+          <div class="form-group">
+            <label for="error-email">Email *</label>
+            <input type="email" id="error-email" name="email" required aria-required="true" aria-describedby="email-error">
+            <div id="email-error" class="error" role="alert" style="display: none;">Please enter a valid email address</div>
+          </div>
+
+          <div class="form-group">
+            <label for="error-password">Password *</label>
+            <input type="password" id="error-password" name="password" required aria-required="true" aria-describedby="password-help">
+            <small id="password-help">Minimum 8 characters, must include uppercase, lowercase, and number</small>
+          </div>
+
+          <button type="submit">Create Account</button>
+        </form>
+
+        <details style="margin-top: 1rem;">
+          <summary>Why this is good</summary>
+          <ul>
+            <li>Error messages use <code>role="alert"</code> to announce to screen readers immediately</li>
+            <li><code>aria-describedby</code> links error messages to the fields</li>
+            <li>Error text is in red and positioned near the problematic field</li>
+            <li>Help text explains requirements BEFORE user makes an error</li>
+            <li>Specific error messages say what's wrong and how to fix it</li>
+            <li>Users aren't left guessing what they did wrong</li>
+            <li>Keyboard users can easily find and correct errors</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <section>
+      <h2>Form Accessibility Checklist</h2>
+      <p>Use this checklist when building accessible forms:</p>
+
+      <div style="background-color: #f9f9f9; padding: 1.5rem; border-radius: 4px;">
+        <h3>Labels</h3>
+        <ul>
+          <li>☐ Every form input has an associated <code>&lt;label&gt;</code> element</li>
+          <li>☐ Label's <code>for</code> attribute matches input's <code>id</code></li>
+          <li>☐ Labels are not hidden (use <code>.sr-only</code> if needed instead of display: none)</li>
+          <li>☐ Labels describe the purpose clearly</li>
+        </ul>
+
+        <h3>Structure</h3>
+        <ul>
+          <li>☐ Related controls are grouped with <code>&lt;fieldset&gt;</code> and <code>&lt;legend&gt;</code></li>
+          <li>☐ Form has clear instructions at the top</li>
+          <li>☐ Required fields are marked with <code>required</code> attribute and visual indicator</li>
+          <li>☐ Form uses semantic HTML elements</li>
+        </ul>
+
+        <h3>Keyboard Navigation</h3>
+        <ul>
+          <li>☐ All form controls are keyboard accessible</li>
+          <li>☐ No keyboard traps exist</li>
+          <li>☐ Tab order is logical and follows reading order</li>
+          <li>☐ Clear focus indicators on all focusable elements</li>
+        </ul>
+
+        <h3>Error Handling</h3>
+        <ul>
+          <li>☐ Error messages are clear and specific</li>
+          <li>☐ Error messages linked to fields with <code>aria-describedby</code></li>
+          <li>☐ Error messages have <code>role="alert"</code> for immediate announcement</li>
+          <li>☐ Errors clearly indicate what's wrong and how to fix it</li>
+          <li>☐ Form data preserved if submission fails (except sensitive data like passwords)</li>
+        </ul>
+
+        <h3>Validation</h3>
+        <ul>
+          <li>☐ Validation rules described with input (e.g., format, length)</li>
+          <li>☐ Validation errors happen only after attempting submission</li>
+          <li>☐ Users have opportunity to correct errors</li>
+          <li>☐ Success confirmation message is clear</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2024 AccessHub - Web Accessibility Education. This site demonstrates accessibility concepts and WCAG 2.1 Level AA compliance.</p>
+      <p>
+        <a href="#">Privacy Policy</a> | 
+        <a href="#">Contact Us</a> | 
+        <a href="https://www.w3.org/WAI/">W3C WAI</a> |
+        <a href="https://www.w3.org/WAI/WCAG21/quickref/">WCAG 2.1 Quick Reference</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

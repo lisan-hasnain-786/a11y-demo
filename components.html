@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Component Accessibility Examples - AccessHub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header>
+    <div class="header-container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">♿</div>
+        <span>AccessHub</span>
+      </a>
+
+      <nav role="navigation" aria-label="Main Navigation">
+        <button class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li>
+            <a href="forms.html">Forms</a>
+            <ul class="submenu">
+              <li><a href="forms.html#bad-forms">Inaccessible Forms</a></li>
+              <li><a href="forms.html#good-forms">Accessible Forms</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="components.html">Components</a>
+            <ul class="submenu">
+              <li><a href="#modals">Modals</a></li>
+              <li><a href="#carousels">Carousels</a></li>
+              <li><a href="#tabs">Tabs</a></li>
+              <li><a href="#images">Images</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="wcag.html">WCAG Guidelines</a>
+            <ul class="submenu">
+              <li><a href="wcag.html#principles">Principles</a></li>
+              <li><a href="wcag.html#guidelines">Guidelines</a></li>
+            </ul>
+          </li>
+          <li><a href="best-practices.html">Best Practices</a></li>
+          <li><a href="resources.html">Resources</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="breadcrumbs">
+      <nav aria-label="Breadcrumb">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><span>Components</span></li>
+        </ul>
+      </nav>
+    </div>
+
+    <section>
+      <h1>Interactive Component Accessibility</h1>
+      <p>Interactive components like modals, carousels, and tabs are common on modern websites, but they're often implemented without proper accessibility. This page shows both inaccessible and accessible implementations.</p>
+    </section>
+
+    <!-- MODALS SECTION -->
+    <section id="modals">
+      <h2>Modals / Dialogs</h2>
+
+      <div class="example-card bad">
+        <span class="example-label bad">Bad Example</span>
+        <h3>Inaccessible Modal</h3>
+        <p>This modal doesn't trap focus, can't be closed with Escape key, and doesn't announce itself to screen readers.</p>
+
+        <button type="button" onclick="document.getElementById('bad-modal').style.display='block'">Open Modal (Bad)</button>
+
+        <div id="bad-modal" class="modal" onclick="if(this===event.target) this.style.display='none'">
+          <div class="modal-content">
+            <h3>Alert - Inaccessible Modal</h3>
+            <p>This modal has several accessibility problems:</p>
+            <ul>
+              <li>No focus trap - can tab to background</li>
+              <li>No Escape key support</li>
+              <li>No ARIA attributes</li>
+              <li>Background isn't properly inert</li>
+              <li>Close button not keyboard accessible</li>
+            </ul>
+            <button onclick="document.getElementById('bad-modal').style.display='none'">Close</button>
+          </div>
+        </div>
+
+        <details style="margin-top: 1rem;">
+          <summary>Why this is bad</summary>
+          <ul>
+            <li>Focus not trapped within modal - can tab to background</li>
+            <li>Can't close with Escape key</li>
+            <li>No <code>role="dialog"</code> to announce modal to screen readers</li>
+            <li>Background not marked as inert (can still interact with it)</li>
+            <li>No focus management when modal opens/closes</li>
+            <li>Keyboard users may not know how to close it</li>
+          </ul>
+        </details>
+      </div>
+
+      <div class="example-card good">
+        <span class="example-label good">Good Example</span>
+        <h3>Accessible Modal</h3>
+        <p>This modal properly manages focus, supports Escape key, and announces itself to screen readers.</p>
+
+        <button type="button" data-modal-trigger="good-modal">Open Modal (Good)</button>
+
+        <div id="good-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+          <div class="modal-content">
+            <button type="button" class="modal-close" aria-label="Close dialog">✕</button>
+            <h2 id="modal-title">Confirm Your Email</h2>
+            <p>We've sent a confirmation link to your email address. Please click the link to verify your account.</p>
+            
+            <div class="alert alert-info" style="margin: 1rem 0;">
+              <strong>Tip:</strong> Check your spam folder if you don't see the email within 5 minutes.
+            </div>
+
+            <p>
+              <button type="button" class="button" onclick="alert('Email confirmed!'); document.getElementById('good-modal').classList.remove('active')">Confirm Email</button>
+              <button type="button" style="background-color: #999;" onclick="document.getElementById('good-modal').classList.remove('active')">Cancel</button>
+            </p>
+          </div>
+        </div>
+
+        <details style="margin-top: 1rem;">
+          <summary>Why this is good</summary>
+          <ul>
+            <li><code>role="dialog"</code> announces to screen readers that this is a dialog</li>
+            <li><code>aria-modal="true"</code> indicates the main content is inert</li>
+            <li><code>aria-labelledby</code> links the modal heading as its label</li>
+            <li>Focus trapped within modal using JavaScript</li>
+            <li>Escape key closes the modal</li>
+            <li>Close button has accessible label</li>
+            <li>Clear purpose and actions explained</li>
+            <li>Background is semi-transparent to show inert state</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <!-- CAROUSELS SECTION -->
+    <section id="carousels">
+      <h2>Carousels / Sliders</h2>
+
+      <div class="example-card bad">
+        <span class="example-label bad">Bad Example</span>
+        <h3>Inaccessible Carousel</h3>
+        <p>This carousel auto-plays and has no keyboard controls. Screen reader users can't navigate slides.</p>
+
+        <div class="carousel" style="margin-bottom: 1.5rem;">
+          <div class="carousel-container">
+            <div class="carousel-slides" style="animation: slide-auto 15s infinite; animation-play-state: running;">
+              <div class="carousel-slide">Slide 1 (Auto-playing)</div>
+              <div class="carousel-slide">Slide 2 (Can't stop it)</div>
+              <div class="carousel-slide">Slide 3 (No keyboard access)</div>
+            </div>
+          </div>
+          <small style="display: block; margin-top: 0.5rem; color: #666;">This carousel auto-plays and is not keyboard accessible</small>
+        </div>
+
+        <style>
+          @keyframes slide-auto {
+            0% { transform: translateX(0); }
+            33% { transform: translateX(-100%); }
+            66% { transform: translateX(-200%); }
+            100% { transform: translateX(-200%); }
+          }
+        </style>
+
+        <details style="margin-top: 1rem;">
+          <summary>Why this is bad</summary>
+          <ul>
+            <li>Auto-plays without pause control - seizure risk for people with epilepsy</li>
+            <li>No keyboard navigation (arrow keys)</li>
+            <li>No slide indicators or controls</li>
+            <li>Screen reader can't announce which slide is visible</li>
+            <li>No ARIA attributes to explain carousel purpose</li>
+            <li>Can't be paused or stopped by user</li>
+          </ul>
+        </details>
+      </div>
+
+      <div class="example-card good">
+        <span class="example-label good">Good Example</span>
+        <h3>Accessible Carousel</h3>
+        <p>This carousel has keyboard controls, visible indicators, and respects user preferences. Navigate with arrow keys or click buttons.</p>
+
+        <div class="carousel" role="region" aria-label="Featured Services">
+          <div class="carousel-container">
+            <div class="carousel-slides">
+              <div class="carousel-slide" role="group" aria-label="Slide 1 of 3">
+                <h3 style="margin: 0; color: white;">🔒 Security Services</h3>
+                <p style="margin: 0.5rem 0 0 0; color: rgba(255,255,255,0.9);">Comprehensive security audits and penetration testing to protect your organization.</p>
+              </div>
+              <div class="carousel-slide" role="group" aria-label="Slide 2 of 3">
+                <h3 style="margin: 0; color: white;">♿ Accessibility Services</h3>
+                <p style="margin: 0.5rem 0 0 0; color: rgba(255,255,255,0.9);">Expert audits and remediation to ensure your digital products are accessible to everyone.</p>
+              </div>
+              <div class="carousel-slide" role="group" aria-label="Slide 3 of 3">
+                <h3 style="margin: 0; color: white;">📱 Mobile Development</h3>
+                <p style="margin: 0.5rem 0 0 0; color: rgba(255,255,255,0.9);">Native and cross-platform mobile applications built with accessibility from the start.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-controls">
+            <button type="button" class="carousel-button" data-carousel-prev aria-label="Previous slide">← Previous</button>
+            
+            <div class="carousel-indicators" role="tablist" aria-label="Slide selection">
+              <button type="button" class="carousel-indicator active" role="tab" aria-selected="true" aria-label="Slide 1 of 3"></button>
+              <button type="button" class="carousel-indicator" role="tab" aria-selected="false" aria-label="Slide 2 of 3"></button>
+              <button type="button" class="carousel-indicator" role="tab" aria-selected="false" aria-label="Slide 3 of 3"></button>
+            </div>
+            
+            <button type="button" class="carousel-button" data-carousel-next aria-label="Next slide">Next →</button>
+          </div>
+        </div>
+
+        <small style="display: block; margin-top: 0.5rem; color: #666;">Use arrow keys, click buttons, or click indicators to navigate. Does not auto-play.</small>
+
+        <details style="margin-top: 1rem;">
+          <summary>Why this is good</summary>
+          <ul>
+            <li><code>role="region"</code> with <code>aria-label</code> announces the carousel</li>
+            <li>Does NOT auto-play - users have full control</li>
+            <li>Arrow keys navigate between slides</li>
+            <li>Clear Previous/Next buttons with accessible labels</li>
+            <li>Visible indicator buttons show current slide and allow direct navigation</li>
+            <li>Each slide has <code>role="group"</code> and <code>aria-label</code></li>
+            <li>Screen readers announce "Slide X of 3"</li>
+            <li>Large touch targets for mobile users</li>
+            <li>Respects <code>prefers-reduced-motion</code> (in production)</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <!-- TABS SECTION -->
+    <section id="tabs">
+      <h2>Tabs / Tab Panels</h2>
+
+      <div class="example-card bad">
+        <span class="example-label bad">Bad Example</span>
+        <h3>Inaccessible Tabs</h3>
+        <p>These tabs aren't keyboard accessible and don't use proper ARIA attributes. Screen reader users won't understand the tab structure.</p>
+
+        <div style="margin-bottom: 1.5rem;">
+          <div style="display: flex; border-bottom: 2px solid #ddd;">
+            <button onclick="alert('No tab switching - just click handlers!')" style="padding: 1rem; background: #f0f0f0; border: none; cursor: pointer;">Tab 1</button>
+            <button onclick="alert('No tab switching - just click handlers!')" style="padding: 1rem; background: #f0f0f0; border: none; cursor: pointer;">Tab 2</button>
+            <button onclick="alert('No tab switching - just click handlers!')" style="padding: 1rem; background: #f0f0f0; border: none; cursor: pointer;">Tab 3</button>
+          </div>
+          <div style="padding: 1rem;">
+            <p>Content for Tab 1 - but the tabs aren't marked up properly for assistive tech</p>
+          </div>
+        </div>
+
+        <details style="margin-top: 1rem;">
+          <summary>Why this is bad</summary>
+          <ul>
+            <li>No <code>role="tablist"</code>, <code>role="tab"</code>, or <code>role="tabpanel"</code></li>
+            <li>No <code>aria-selected</code> to indicate active tab</li>
+            <li>No <code>aria-controls</code> to link tabs to panels</li>
+            <li>Not keyboard navigable (arrow keys don't work)</li>
+            <li>Screen readers can't understand tab structure</li>
+            <li>Visual indication of active tab, but not exposed to assistive tech</li>
+          </ul>
+        </details>
+      </div>
+
+      <div class="example-card good">
+        <span class="example-label good">Good Example</span>
+        <h3>Accessible Tabs</h3>
+        <p>These tabs follow ARIA authoring practices. Use arrow keys to navigate and click to select. Screen readers announce tab names and selected state.</p>
+
+        <div>
+          <div role="tablist" class="tabs" aria-label="Content sections">
+            <ul class="tabs-list">
+              <li role="presentation">
+                <button role="tab" aria-selected="true" aria-controls="panel-1" id="tab-1">Overview</button>
+              </li>
+              <li role="presentation">
+                <button role="tab" aria-selected="false" aria-controls="panel-2" id="tab-2">Features</button>
+              </li>
+              <li role="presentation">
+                <button role="tab" aria-selected="false" aria-controls="panel-3" id="tab-3">Pricing</button>
+              </li>
+            </ul>
+          </div>
+
+          <div id="panel-1" role="tabpanel" aria-labelledby="tab-1">
+            <h3>Service Overview</h3>
+            <p>Our comprehensive accessibility services help organizations ensure their digital products are usable by everyone, regardless of ability.</p>
+            <p>We provide:</p>
+            <ul>
+              <li>Accessibility audits and assessments</li>
+              <li>WCAG compliance consulting</li>
+              <li>Remediation and implementation</li>
+              <li>Training and education</li>
+              <li>Ongoing support and maintenance</li>
+            </ul>
+          </div>
+
+          <div id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+            <h3>Key Features</h3>
+            <p>Our services include:</p>
+            <ul>
+              <li><strong>Automated Testing:</strong> Initial scan for common issues</li>
+              <li><strong>Manual Testing:</strong> Comprehensive accessibility evaluation</li>
+              <li><strong>Screen Reader Testing:</strong> Testing with NVDA, JAWS, and VoiceOver</li>
+              <li><strong>Keyboard Navigation:</strong> Full keyboard accessibility verification</li>
+              <li><strong>Color Contrast:</strong> WCAG AA/AAA compliance verification</li>
+              <li><strong>Mobile Accessibility:</strong> Touch and gesture accessibility</li>
+            </ul>
+          </div>
+
+          <div id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+            <h3>Pricing Plans</h3>
+            <p>We offer flexible pricing options based on your needs:</p>
+            <ul>
+              <li><strong>Starter:</strong> $999/month - Automated audits and reporting</li>
+              <li><strong>Professional:</strong> $2,499/month - Manual testing and consulting</li>
+              <li><strong>Enterprise:</strong> Custom pricing - Full suite of services</li>
+            </ul>
+          </div>
+        </div>
+
+        <small style="display: block; margin-top: 1.5rem; color: #666;">Use ← → arrow keys or Tab + arrows to navigate between tabs</small>
+
+        <details style="margin-top: 1rem;">
+          <summary>Why this is good</summary>
+          <ul>
+            <li><code>role="tablist"</code> groups the tabs</li>
+            <li><code>role="tab"</code> on buttons identifies them as tabs</li>
+            <li><code>role="tabpanel"</code> on content areas</li>
+            <li><code>aria-selected</code> indicates current tab</li>
+            <li><code>aria-controls</code> links each tab to its panel</li>
+            <li><code>aria-labelledby</code> links panels to tabs</li>
+            <li>Arrow keys navigate between tabs (left/right arrows)</li>
+            <li>Screen readers announce "Tab 1 of 3, selected"</li>
+            <li>Panels marked with <code>hidden</code> when not visible</li>
+            <li>Clear visual indication of active tab</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <!-- IMAGES SECTION -->
+    <section id="images">
+      <h2>Images and Alt Text</h2>
+
+      <div class="example-card bad">
+        <span class="example-label bad">Bad Example</span>
+        <h3>Missing or Poor Alt Text</h3>
+        <p>These images have no alt text or generic unhelpful alt text. Screen reader users can't understand what they're looking at.</p>
+
+        <div style="margin: 1rem 0;">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200'%3E%3Crect fill='%23003f87' width='300' height='200'/%3E%3Ctext x='50%' y='50%' fill='white' font-size='24' text-anchor='middle' dy='.3em'%3ETeam Photo%3C/text%3E%3C/svg%3E" alt="" style="max-width: 100%; margin-bottom: 1rem;">
+          <p><small>⚠️ Missing alt text - empty alt="" attribute</small></p>
+        </div>
+
+        <div style="margin: 1rem 0;">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200'%3E%3Crect fill='%23005ea2' width='300' height='200'/%3E%3Ctext x='50%' y='50%' fill='white' font-size='24' text-anchor='middle' dy='.3em'%3EOffice Building%3C/text%3E%3C/svg%3E" alt="image" style="max-width: 100%;">
+          <p><small>⚠️ Generic alt text - "image" doesn't describe the content</small></p>
+        </div>
+
+        <div style="margin: 1rem 0;">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200'%3E%3Crect fill='%23e31c23' width='300' height='200'/%3E%3Ctext x='50%' y='50%' fill='white' font-size='24' text-anchor='middle' dy='.3em'%3EChart%3C/text%3E%3C/svg%3E" alt="chart with bars and lines" style="max-width: 100%;">
+          <p><small>⚠️ No description of what the chart shows or data values</small></p>
+        </div>
+
+        <details style="margin-top: 1rem;">
+          <summary>Why this is bad</summary>
+          <ul>
+            <li>Empty <code>alt=""</code> - screen readers skip the image entirely</li>
+            <li>Generic alt text like "image" or "photo" doesn't help users</li>
+            <li>Decorative images still need alt text or <code>role="presentation"</code></li>
+            <li>Meaningful images like charts need detailed descriptions</li>
+            <li>Alt text should not include "image of" or "picture of"</li>
+            <li>No context provided about why the image is important</li>
+          </ul>
+        </details>
+      </div>
+
+      <div class="example-card good">
+        <span class="example-label good">Good Example</span>
+        <h3>Proper Alt Text</h3>
+        <p>These images have descriptive alt text that explains content without being redundant. Complex images have extended descriptions.</p>
+
+        <div style="margin: 1rem 0;">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200'%3E%3Crect fill='%23003f87' width='300' height='200'/%3E%3Ctext x='50%' y='50%' fill='white' font-size='24' text-anchor='middle' dy='.3em'%3ETeam Photo%3C/text%3E%3C/svg%3E" alt="Our accessibility team of 5 people standing in front of the office building" style="max-width: 100%; margin-bottom: 1rem;">
+          <p><small>✓ Descriptive alt text explains who/what and context</small></p>
+        </div>
+
+        <div style="margin: 1rem 0;">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200'%3E%3Crect fill='%23005ea2' width='300' height='200'/%3E%3Ctext x='50%' y='50%' fill='white' font-size='24' text-anchor='middle' dy='.3em'%3EMain Office%3C/text%3E%3C/svg%3E" alt="Modern glass and steel office building, main entrance with company logo" style="max-width: 100%; margin-bottom: 0.5rem;">
+          <p><small>✓ Alt text is specific and descriptive</small></p>
+        </div>
+
+        <div style="margin: 1rem 0;">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200'%3E%3Crect fill='%23e31c23' width='300' height='200'/%3E%3Ctext x='50%' y='50%' fill='white' font-size='24' text-anchor='middle' dy='.3em'%3EBar Chart%3C/text%3E%3C/svg%3E" alt="Q1 Revenue by Department: Sales $250K, Marketing $120K, Operations $180K" style="max-width: 100%; margin-bottom: 0.5rem;">
+          <p><small>✓ Chart alt text includes key data and values</small></p>
+        </div>
+
+        <h3 style="margin-top: 2rem;">Decorative Images</h3>
+        <p>Decorative images should either have empty alt text or be marked with <code>role="presentation"</code>:</p>
+
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23ffc65d'/%3E%3C/svg%3E" alt="" style="width: 80px; height: 80px; vertical-align: middle; margin-right: 1rem;">
+        <span>✓ Decorative separator has empty <code>alt=""</code></span>
+
+        <details style="margin-top: 1rem;">
+          <summary>Why this is good</summary>
+          <ul>
+            <li>Alt text is concise but descriptive (up to ~125 characters)</li>
+            <li>Alt text describes <strong>what</strong> not <strong>that it is</strong> an image</li>
+            <li>Don't include "image of" or "picture of"</li>
+            <li>For charts/graphs, include data or key information</li>
+            <li>Decorative images use empty <code>alt=""</code> to hide from screen readers</li>
+            <li>Context-dependent images include relevant details</li>
+            <li>Long descriptions provided for complex images (via adjacent text or <code>aria-describedby</code>)</li>
+          </ul>
+        </details>
+      </div>
+
+      <div class="example-card good">
+        <span class="example-label good">Good Example</span>
+        <h3>Complex Images with Extended Descriptions</h3>
+        <p>For complex images like diagrams or graphs, provide both alt text and an extended description:</p>
+
+        <figure>
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='250'%3E%3Crect fill='%23f5f5f5' width='400' height='250'/%3E%3Crect x='40' y='30' width='30' height='180' fill='%23005ea2'/%3E%3Crect x='90' y='80' width='30' height='130' fill='%23005ea2'/%3E%3Crect x='140' y='50' width='30' height='160' fill='%23005ea2'/%3E%3Crect x='190' y='100' width='30' height='110' fill='%23005ea2'/%3E%3Crect x='240' y='20' width='30' height='190' fill='%23e31c23'/%3E%3Ctext x='200' y='240' font-size='12' text-anchor='middle'%3E2020-2024%3C/text%3E%3C/svg%3E" alt="Bar chart showing website traffic from 2020 to 2024, with 2024 showing significant growth" style="max-width: 100%; border: 1px solid #ddd; padding: 1rem; background: white;">
+          <figcaption id="chart-desc">
+            <strong>Website Traffic Analysis (2020-2024)</strong>
+            <p>This chart shows monthly unique visitors over 5 years. Traffic remained relatively stable from 2020-2023 (approximately 200,000-250,000 monthly visitors), with a dramatic increase in 2024 reaching 400,000+ monthly visitors. This growth is attributed to our SEO improvements and marketing campaigns launched in Q1 2024.</p>
+          </figcaption>
+        </figure>
+
+        <details style="margin-top: 1rem;">
+          <summary>Why this is good</summary>
+          <ul>
+            <li><code>&lt;figure&gt;</code> and <code>&lt;figcaption&gt;</code> semantically group the image and description</li>
+            <li>Alt text is concise summary of the image</li>
+            <li>Extended description in <code>&lt;figcaption&gt;</code> explains data and context</li>
+            <li>Screen readers can access both summary and detailed explanation</li>
+            <li>Sighted users benefit from caption as well</li>
+            <li>Works well for charts, diagrams, maps, and complex infographics</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <section>
+      <h2>Component Accessibility Checklist</h2>
+
+      <div style="background-color: #f9f9f9; padding: 1.5rem; border-radius: 4px;">
+        <h3>Modals / Dialogs</h3>
+        <ul>
+          <li>☐ Modal has <code>role="dialog"</code> and <code>aria-modal="true"</code></li>
+          <li>☐ Modal has accessible name with <code>aria-labelledby</code> or <code>aria-label</code></li>
+          <li>☐ Focus trapped within modal</li>
+          <li>☐ Can be closed with Escape key</li>
+          <li>☐ Close button has accessible label</li>
+          <li>☐ Background content is visually dimmed and not interactive</li>
+        </ul>
+
+        <h3>Carousels / Sliders</h3>
+        <ul>
+          <li>☐ Does NOT auto-play, or can be paused</li>
+          <li>☐ Has <code>role="region"</code> with descriptive <code>aria-label</code></li>
+          <li>☐ Each slide has <code>role="group"</code> and <code>aria-label</code></li>
+          <li>☐ Previous/Next buttons have accessible labels</li>
+          <li>☐ Slide indicators clearly show current slide</li>
+          <li>☐ Keyboard navigation: arrow keys move between slides</li>
+        </ul>
+
+        <h3>Tabs / Tab Panels</h3>
+        <ul>
+          <li>☐ Tab list has <code>role="tablist"</code></li>
+          <li>☐ Each tab has <code>role="tab"</code></li>
+          <li>☐ Each panel has <code>role="tabpanel"</code></li>
+          <li>☐ Active tab has <code>aria-selected="true"</code></li>
+          <li>☐ <code>aria-controls</code> links tabs to panels</li>
+          <li>☐ Arrow keys navigate between tabs</li>
+          <li>☐ Screen readers announce current tab and total count</li>
+        </ul>
+
+        <h3>Images</h3>
+        <ul>
+          <li>☐ All meaningful images have descriptive <code>alt</code> text</li>
+          <li>☐ Alt text describes content without redundancy</li>
+          <li>☐ Decorative images have empty <code>alt=""</code></li>
+          <li>☐ Complex images have extended descriptions</li>
+          <li>☐ Charts/graphs include key data in alt text or caption</li>
+          <li>☐ Images of text should be avoided (use actual text instead)</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2024 AccessHub - Web Accessibility Education. This site demonstrates accessibility concepts and WCAG 2.1 Level AA compliance.</p>
+      <p>
+        <a href="#">Privacy Policy</a> | 
+        <a href="#">Contact Us</a> | 
+        <a href="https://www.w3.org/WAI/">W3C WAI</a> |
+        <a href="https://www.w3.org/WAI/WCAG21/quickref/">WCAG 2.1 Quick Reference</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
